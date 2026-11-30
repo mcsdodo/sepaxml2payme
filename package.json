@@ -1,0 +1,55 @@
+{
+  "name": "sepaxml2payme",
+  "version": "0.1.0",
+  "description": "SEPA XML payment order (ISO 20022 pain.001.001.03 and .09) to payme payment links and PAY by square data. No runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcsdodo/sepaxml2payme.git"
+  },
+  "homepage": "https://mcsdodo.github.io/sepaxml2payme/",
+  "bugs": "https://github.com/mcsdodo/sepaxml2payme/issues",
+  "keywords": [
+    "sepa",
+    "pain.001",
+    "iso20022",
+    "payme",
+    "pay-by-square",
+    "bysquare",
+    "slovakia",
+    "payment"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build:web": "vite build",
+    "build": "npm run typecheck && npm run build:lib && npm run build:web"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.6",
+    "@xmldom/xmldom": "0.9.12",
+    "bysquare": "4.1.1",
+    "qrcode": "1.5.4",
+    "typescript": "7.0.2",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  }
+}

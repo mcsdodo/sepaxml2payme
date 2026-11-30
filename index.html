@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0d6b57" />
+    <meta name="description" content="Z príkazu na úhradu vo formáte SEPA XML (pain.001) pripraví QR kódy PAY by square a odkazy payme. Údaje zostávajú v prehliadači." />
+    <title>Platobné QR z XML</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./src/web/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Platobné QR kódy z príkazu na úhradu</h1>
+        <p class="lede">Z príkazu na úhradu vo formáte SEPA XML (pain.001) pripraví pre každú platbu QR kód a odkaz na zaplatenie. Výsledok skopírujete do e-mailu a príjemca platby len klikne alebo naskenuje.</p>
+      </header>
+
+      <section class="about" aria-label="Ako to funguje">
+        <ol class="steps">
+          <li><b>Vložte súbor XML</b> z účtovného programu, ten istý, ktorý by ste importovali do internet bankingu. Podporované sú verzie pain.001.001.03 a pain.001.001.09.</li>
+          <li><b>Skontrolujte platby.</b> Stránka overí počet platieb, kontrolný súčet a IBAN každého príjemcu.</li>
+          <li><b>Skopírujte text do e-mailu</b> alebo si stiahnite QR kódy ako obrázky. Ku každej platbe je QR kód PAY by square a odkaz payme, ktorý na mobile otvorí vyplnený príkaz v aplikácii banky.</li>
+        </ol>
+        <div class="privacy">
+          <p><b>Údaje zostávajú vo vašom zariadení.</b> Súbor sa spracuje len v tomto prehliadači. Nikam sa neodosiela a nikde sa neukladá. Stránka nenačíta nič z iných webov a po prvom otvorení funguje aj bez internetu.</p>
+          <p>Údaje o platbe opustia zariadenie až vtedy, keď niekto otvorí odkaz payme: banková aplikácia alebo stránka payme.sk ich prečíta z odkazu.</p>
+        </div>
+      </section>
+
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept=".xml,text/xml,application/xml" />
+        <span class="drop-title" id="drop-title">Pretiahnite sem súbor XML</span>
+        <span class="drop-hint">alebo</span>
+        <span class="btn" id="drop-btn">Vybrať súbor</span>
+      </label>
+
+      <div class="alerts" id="alerts"></div>
+
+      <section class="summary hidden" id="summary" aria-label="Súhrn príkazu"></section>
+
+      <section class="cards" id="cards" aria-label="Platby"></section>
+
+      <section class="email hidden" id="email" aria-labelledby="email-h">
+        <h2 id="email-h">Do e-mailu</h2>
+        <p class="note">Skopírujte text a vložte ho do nového e-mailu. Príjemca na mobile klikne na odkaz, na počítači naskenuje QR kód mobilom.</p>
+        <div class="email-actions">
+          <button type="button" class="btn" id="copy-rich">Kopírovať e-mail s QR kódmi</button>
+          <button type="button" class="btn ghost" id="copy-text">Kopírovať len text</button>
+          <button type="button" class="btn ghost" id="download-all">Stiahnuť všetky QR kódy</button>
+          <span class="status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="preview" id="preview" aria-label="Náhľad e-mailu"></div>
+        <details>
+          <summary>Obyčajný text e-mailu</summary>
+          <textarea id="plain" readonly aria-label="Obyčajný text e-mailu"></textarea>
+        </details>
+        <p class="note">Ak e-mailový program QR kódy pri vložení vynechá, priložte ich ako obrázky (tlačidlo Stiahnuť). Odkazy fungujú aj bez obrázkov: na počítači otvoria stránku payme.sk s QR kódom. Účet platiteľa odkaz ani QR kód neprenesú, v aplikácii banky ho treba vybrať ručne.</p>
+      </section>
+
+      <footer>
+        <p>Zdrojový kód: <a href="https://github.com/mcsdodo/sepaxml2payme" rel="noopener">github.com/mcsdodo/sepaxml2payme</a>. Verzia <span id="app-version"></span>.</p>
+      </footer>
+    </main>
+
+    <div class="update-bar" id="update-bar" hidden>
+      <span>Je k dispozícii nová verzia.</span>
+      <button type="button" class="btn" id="update-btn">Aktualizovať</button>
+    </div>
+
+    <script type="module" src="./src/web/main.ts"></script>
+  </body>
+</html>

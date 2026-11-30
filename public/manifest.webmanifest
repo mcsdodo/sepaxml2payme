@@ -1,0 +1,22 @@
+{
+  "name": "Platobné QR z XML",
+  "short_name": "Platobné QR",
+  "description": "Z príkazu na úhradu vo formáte SEPA XML (pain.001) pripraví QR kódy PAY by square a odkazy payme. Údaje zostávajú v zariadení.",
+  "lang": "sk",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0d6b57",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    {
+      "action": ".",
+      "accept": { "application/xml": [".xml"], "text/xml": [".xml"] }
+    }
+  ]
+}
