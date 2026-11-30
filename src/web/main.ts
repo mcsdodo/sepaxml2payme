@@ -85,7 +85,7 @@ function emailHtml(r: Shown): string {
     h += '<div style="font-family:Consolas,monospace">' + esc(ibanFmt(p.iban)) + "</div>";
     if (sym) h += "<div>" + esc(sym) + "</div>";
     if (p.message) h += "<div>Správa: " + esc(p.message) + "</div>";
-    h += '<div style="margin-top:6px"><a href="' + esc(p.link) + '" style="color:#0d6b57;font-weight:bold">Zaplatiť v aplikácii banky</a></div>';
+    h += '<div style="margin-top:6px"><a href="' + esc(p.link) + '" style="color:#c2410c;font-weight:bold">Zaplatiť v aplikácii banky</a></div>';
     h += '<div style="font-size:11px;color:#666666;word-break:break-all">' + esc(p.link) + "</div>";
     h += "</td></tr>";
   });

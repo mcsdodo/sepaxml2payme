@@ -1,51 +1,76 @@
 /* Layout: one narrow column. Drop area, then summary strip, then a grid of payment cards, then the email block. */
 :root {
-  --bg: #f4f6f5;
+  --bg: #f5f4f2;
   --surface: #ffffff;
-  --ink: #17201d;
-  --muted: #5b6763;
-  --line: #d9e0dd;
-  --accent: #0d6b57;
-  --accent-soft: #e2f1ec;
-  --warn: #9a5b00;
-  --warn-soft: #fff3dc;
-  --bad: #b3261e;
-  --bad-soft: #fde8e6;
-  --good: #1e7a3c;
+  --ink: #141414;
+  --muted: #5e5a55;
+  --line: #e3dfda;
+  /* Orange is a fill and a stripe, never body text: white on #ea580c is 3.6:1, so
+     filled buttons carry near-black text (5.2:1). Orange text uses --accent-ink. */
+  --accent: #ea580c;
+  --on-accent: #141414;
+  --accent-ink: #c2410c;
+  --accent-soft: #fff1e6;
+  /* The black panel: the privacy note. */
+  --panel: #141414;
+  --panel-ink: #f2f0ed;
+  --panel-muted: #bdb7b0;
+  /* Warnings are gold (hue 45), so they never read as the orange accent (hue 21). */
+  --warn: #7a5c00;
+  --warn-line: #a67c00;
+  --warn-soft: #fff6d6;
+  --bad: #b42318;
+  --bad-soft: #fdecea;
+  --good: #1d6f38;
+  --good-soft: #e5f3e9;
   --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, Consolas, "Courier New", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111715;
-    --surface: #18201d;
-    --ink: #e6ece9;
-    --muted: #9aa8a3;
-    --line: #2c3834;
-    --accent: #4cc3a5;
-    --accent-soft: #173229;
-    --warn: #f0b45a;
-    --warn-soft: #33270f;
+    --bg: #0e0e0e;
+    --surface: #181818;
+    --ink: #f2f0ed;
+    --muted: #a8a29c;
+    --line: #2e2b28;
+    --accent: #fb923c;
+    --on-accent: #141414;
+    --accent-ink: #fb923c;
+    --accent-soft: #2b1a0d;
+    --panel: #000000;
+    --panel-ink: #f2f0ed;
+    --panel-muted: #a8a29c;
+    --warn: #f2c94c;
+    --warn-line: #f2c94c;
+    --warn-soft: #2a230d;
     --bad: #f28b82;
     --bad-soft: #3a1c1a;
     --good: #6fd08f;
+    --good-soft: #15291c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111715;
-  --surface: #18201d;
-  --ink: #e6ece9;
-  --muted: #9aa8a3;
-  --line: #2c3834;
-  --accent: #4cc3a5;
-  --accent-soft: #173229;
-  --warn: #f0b45a;
-  --warn-soft: #33270f;
+  --bg: #0e0e0e;
+  --surface: #181818;
+  --ink: #f2f0ed;
+  --muted: #a8a29c;
+  --line: #2e2b28;
+  --accent: #fb923c;
+  --on-accent: #141414;
+  --accent-ink: #fb923c;
+  --accent-soft: #2b1a0d;
+  --panel: #000000;
+  --panel-ink: #f2f0ed;
+  --panel-muted: #a8a29c;
+  --warn: #f2c94c;
+  --warn-line: #f2c94c;
+  --warn-soft: #2a230d;
   --bad: #f28b82;
   --bad-soft: #3a1c1a;
   --good: #6fd08f;
+  --good-soft: #15291c;
   color-scheme: dark;
 }
 
@@ -84,17 +109,18 @@ header { display: grid; gap: 8px; }
   border-radius: 12px;
   font-size: 0.9375rem;
 }
-.steps li::marker { color: var(--accent); font-weight: 700; }
+.steps li::marker { color: var(--accent-ink); font-weight: 700; }
 .privacy {
   display: grid;
   gap: 8px;
   padding: 16px 20px;
-  background: var(--accent-soft);
+  background: var(--panel);
+  color: var(--panel-ink);
   border-left: 4px solid var(--accent);
   border-radius: 12px;
   font-size: 0.9375rem;
 }
-.privacy p:last-child { color: var(--muted); font-size: 0.875rem; }
+.privacy p:last-child { color: var(--panel-muted); font-size: 0.875rem; }
 @media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
 
 /* Drop area */
@@ -125,14 +151,16 @@ header { display: grid; gap: 8px; }
   border-radius: 8px;
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
   text-decoration: none;
 }
-.btn.ghost { background: transparent; color: var(--accent); }
+/* Secondary actions are black outlines: orange marks only the main action. */
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--muted); }
+.btn.ghost:hover { filter: none; border-color: var(--accent); color: var(--accent-ink); }
 .btn:hover { filter: brightness(1.08); }
 .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -159,13 +187,13 @@ header { display: grid; gap: 8px; }
   font-size: 0.8125rem;
   font-weight: 600;
 }
-.pill.ok { background: var(--accent-soft); color: var(--good); }
+.pill.ok { background: var(--good-soft); color: var(--good); }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.bad { background: var(--bad-soft); color: var(--bad); }
 .alerts { display: grid; gap: 8px; }
 .alert { padding: 10px 14px; border-radius: 8px; border-left: 4px solid; }
 .alert.bad { background: var(--bad-soft); border-color: var(--bad); }
-.alert.warn { background: var(--warn-soft); border-color: var(--warn); }
+.alert.warn { background: var(--warn-soft); border-color: var(--warn-line); }
 
 /* Payment cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
@@ -178,7 +206,7 @@ header { display: grid; gap: 8px; }
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.card.has-warn { border-left: 4px solid var(--warn); }
+.card.has-warn { border-left: 4px solid var(--warn-line); }
 .qr { width: 168px; height: 168px; background: #ffffff; border-radius: 6px; padding: 4px; }
 .qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .info { display: grid; gap: 4px; align-content: start; min-width: 0; }
@@ -229,7 +257,7 @@ textarea {
   resize: vertical;
 }
 textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-details summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details summary { cursor: pointer; color: var(--accent-ink); font-weight: 500; }
 details[open] summary { margin-bottom: 10px; }
 .note { color: var(--muted); font-size: 0.875rem; max-width: 75ch; }
 .hidden { display: none !important; }
@@ -264,4 +292,4 @@ details[open] summary { margin-bottom: 10px; }
 }
 .update-bar[hidden] { display: none; }
 footer { color: var(--muted); font-size: 0.8125rem; }
-footer a { color: var(--accent); }
+footer a { color: var(--accent-ink); }

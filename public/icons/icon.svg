@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- A QR code on the app green. Source of the PNG icons (scripts/make-icons.py). -->
-  <rect width="32" height="32" rx="6" fill="#0d6b57"/>
-  <rect x="5" y="5" width="22" height="22" rx="2" fill="#ffffff"/>
-  <g fill="#17201d">
+  <!-- A black QR code on an orange card, on black. Source of the PNG icons (scripts/make-icons.py). -->
+  <rect width="32" height="32" rx="6" fill="#141414"/>
+  <rect x="5" y="5" width="22" height="22" rx="2" fill="#ea580c"/>
+  <g fill="#141414">
     <path d="M7 7h6v6H7zM19 7h6v6h-6zM7 19h6v6H7z"/>
     <path d="M15 7h2v2h-2zM15 11h2v4h-2zM19 15h2v2h-2zM23 15h2v4h-2zM15 19h2v2h-2zM19 19h2v2h-2zM17 23h4v2h-4zM23 21h2v4h-2zM11 15h2v2h-2zM7 15h2v2H7z"/>
   </g>
-  <g fill="#ffffff">
+  <g fill="#ea580c">
     <path d="M8 8h4v4H8zM20 8h4v4h-4zM8 20h4v4H8z"/>
   </g>
-  <g fill="#17201d">
+  <g fill="#141414">
     <path d="M9 9h2v2H9zM21 9h2v2h-2zM9 21h2v2H9z"/>
   </g>
 </svg>

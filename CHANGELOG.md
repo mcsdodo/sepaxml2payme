@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+Web app only. The npm package did not change.
+
+- Colors: black and orange instead of green. Orange fills carry near-black text (white on orange fails WCAG AA), orange text uses a darker orange, and only the main action in each area is orange. Warnings are gold, so they do not look like the accent. QR codes stay black on white.
+- New icon: a black QR code on an orange card.
+
 ## 0.1.0 - 2026-11-30
 
 First release.
