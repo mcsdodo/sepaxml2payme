@@ -24,7 +24,7 @@ echo "== npm audit signatures ($NAME@$VERSION)"
 (
   cd "$tmp"
   npm init -y >/dev/null
-  npm install --ignore-scripts --no-audit --no-fund --save-exact "$NAME@$VERSION" >/dev/null
+  npm install --prefer-online --ignore-scripts --no-audit --no-fund --save-exact "$NAME@$VERSION" >/dev/null
   npm audit signatures
 )
 
